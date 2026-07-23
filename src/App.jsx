@@ -1,6 +1,17 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
-
-
+//User changes length
+// Component re-renders
+// useCallback creates a new passwordGenerator function
+// useEffect detects the function changed
+// passwordGenerator() is called         ↓
+// New password is generated
+//Without useEffect, changing the slider would not generate 
+// a new password automatically. The function would exist,
+//  but nothing would invoke it.
+// So yes, your understanding is correct:
+//  useCallback only creates (or reuses) the function. 
+// Something else—useEffect, a button click, 
+// or a direct function call—must actually execute it
 
 function App() {
   const [length, setLength] = useState(8)
